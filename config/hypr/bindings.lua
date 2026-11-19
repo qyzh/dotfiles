@@ -22,7 +22,8 @@ o.bind("SUPER + ALT + SPACE", "Omarchy menu", "omarchy-menu toggle root")
 
 -- Disable a default binding without replacing it.
 -- hl.unbind("SUPER + SHIFT + B")
-
+hl.unbind("SUPER + SHIFT + S")
+hl.unbind("SUPER + SHIFT + C")
 -- Logitech MX Keys examples:
 -- o.bind("SUPER + SHIFT + S", nil, "omarchy-capture-screenshot")
 -- o.bind("SUPER + H", nil, "voxtype record toggle")
@@ -44,3 +45,21 @@ o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)",
 hl.unbind("SUPER + SPACE")
 o.bind("SUPER + SPACE", "Spotlight", "omarchy-shell shell toggle io.github.maajix.spotlight '{}'")
 -- <<< spotlight setup tour <<<
+--
+-- Post Card Screenshots (installed 2026-09-13) --
+o.bind("SUPER + SHIFT + PRINT", "Postcard", "omarchy-shell shell summon tahayvr.postcard '{\"capture\":\"region\"}'")
+o.bind("SUPER + SHIFT + C", "Postcard code card", "omarchy-shell shell summon tahayvr.postcard '{\"code\":true}'")
+o.bind("SUPER + SHIFT + S", "Postcard editor", "omarchy-shell shell toggle tahayvr.postcard '{}'")
+
+-- Hermes TUI in tmux at ~/Data/Docs (quick open)
+-- Reuses the "hermes" tmux session if it already exists (-A), else creates it.
+o.bind("SUPER + ALT + H", "Hermes TUI",
+  "omarchy-launch-terminal bash -c 'cd $HOME/Data/Docs && exec tmux new-session -A -s hermes hermes --tui'")
+
+
+-- Dictation keys from before Alt + Space and Right Alt became the defaults.
+-- Remove these lines to give the keys back to applications.
+if o.dictation_installed and o.dictation_installed() then
+  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
+end

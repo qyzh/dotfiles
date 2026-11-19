@@ -41,6 +41,10 @@ hl.config({
       --       -- Left-click-and-drag with three fingers.
       --       drag_3fg = 1,
     },
+
+  },
+  cursor = {
+    hide_on_key_press = false,
   },
 })
 

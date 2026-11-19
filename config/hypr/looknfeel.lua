@@ -53,25 +53,7 @@ hl.config({
 --
 --
 
--- hl.window_rule({
---   match = { class = "steam" },
---   workspace = "8 silent"
--- })
--- hl.window_rule({
---   match = { class = "dota2" },
---   immediate = true,
--- })
--- hl.window_rule({
---   match = { class = "Spotify" },
---   workspace = "5"
--- })
---
--- hl.layer_rule({
---   match = { namespace = "omarchy-spotlight" },
---   blur = true,
---   ignore_alpha = 0.4,
--- })
--- hl.window_rule({
---   match = { class = "vesktop", "chrome-discord.com__channels_@me-Default" },
---   workspace = "5 silent"
--- })
+-- Opt another application in to Omarchy's standard transparency.
+-- Find its class with: hyprctl clients
+-- o.transparent_window("my-app")
+-- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.

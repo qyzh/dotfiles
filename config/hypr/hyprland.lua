@@ -30,15 +30,16 @@ require("default.hypr.toggles")
 --
 hl.window_rule({
   match = { class = "steam" },
-  workspace = "8 silent"
+  workspace = "8 silent",
 })
 hl.window_rule({
   match = { class = "dota2" },
   immediate = true,
+  workspace = "9",
 })
 hl.window_rule({
   match = { class = "Spotify" },
-  workspace = "5"
+  workspace = "5",
 })
 hl.layer_rule({
   match = { namespace = "omarchy-spotlight" },
@@ -47,5 +48,9 @@ hl.layer_rule({
 })
 hl.window_rule({
   match = { class = "vesktop", "chrome-discord.com__channels_@me-Default" },
-  workspace = "5 silent"
+  workspace = "5 silent",
+})
+hl.window_rule({
+  match = { class = "org.omarchy.herdr", title = ".*command-center.*" },
+  workspace = "4 silent",
 })
