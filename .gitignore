@@ -1,19 +1,53 @@
-# Runtime artifacts — jangan commmitted
+# =====================================================================
+#  dotfiles (qyzh/dotfiles, PUBLIC) — .gitignore
+#  Repo ini sekarang HANYA config desktop + scripts root.
+#  Seluruh pohon skills dipindah ke ~/Data/Projects/skills
+#  (~/.hermes/skills -> direktori itu), keluar dari repo ini.
+#  Prinsip: ignore ≠ hapus. Pola dengan "/" di tengah ter-anchor ke root.
+# =====================================================================
+
+# --- 1. Runtime / cache ----------------------------------------------
 __pycache__/
 *.py[cod]
-*.pyo
+node_modules/
 
-# Editor/OS
+# --- 2. Editor / OS ----------------------------------------------------
 *.swp
+*.swo
+*~
 .DS_Store
 
-# Secrets (add when needed)
-.env
+# --- 3. Backup & upgrade leftovers ----------------------------------------
+# mis. config/fastfetch/config.jsonc.omarchy-upgrade-to-quattro.<ts>.bak
+*.bak
+*.bak-*
+*.orig
+*.rej
+*.old
 
-# Local overrides
+# --- 4. Secrets ------------------------------------------------------------
+.env
+.env.*
+*.pem
+*.key
+
+# --- 5. Artefak agent / sesi (bukan dotfile) ------------------------------
+.herdr-project/
+.superpowers/
+docs/superpowers/
+/worktrees/
+
+# --- 6. Local overrides -------------------------------------------------
 config/qutebrowser/autoconfig.yml
-# Hermes skill runtime state (auto-managed, not dotfile material)
-skills/.usage.json
-skills/.usage.json.lock
-skills/.curator_state
-skills/.bundled_manifest
+# completion hasil generate installer grok CLI (reproducible)
+config/fish/completions/grok.fish
+# Symlink tema Omarchy yang machine-local (target di luar repo, berisi
+# path home user). Tetap ada di disk; Omarchy membuatnya ulang saat ganti tema.
+config/btop/themes/current.theme
+config/mako/config
+config/nvim/lua/plugins/theme.lua
+
+# --- 7. Skills: dipindah keluar repo -------------------------------------
+# Seluruh pohon skills (Hermes) kini di ~/Data/Projects/skills.
+# Jangan track ulang di sini; ~/.hermes/skills menunjuk ke lokasi baru.
+/skills/
