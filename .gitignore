@@ -46,6 +46,10 @@ config/fish/completions/grok.fish
 config/btop/themes/current.theme
 config/mako/config
 config/nvim/lua/plugins/theme.lua
+# hypr: dikelola Omarchy (~/.config/hypr = salinan default /usr/share/omarchy/config/hypr)
+/config/hypr/
+# waybar: leftover pra-quattro; panel Omarchy sekarang Quickshell, waybar tidak dipakai
+/config/waybar/
 
 # --- 7. Skills: dipindah keluar repo -------------------------------------
 # Seluruh pohon skills (Hermes) kini di ~/Data/Projects/skills.
