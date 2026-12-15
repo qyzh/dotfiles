@@ -26,3 +26,5 @@ mv ~/.config/<app> config/<app>
 ```
 
 Catatan: `config/qutebrowser/autoconfig.yml` di-ignore — di-regenerate oleh tema omarchy (config.py load autoconfig + omarchy.draw).
+
+Catatan herdr: hanya file config yang di-stow manual (`config.toml` + resurrect `settings.json`/`allowlist.txt`). Direktori `~/.config/herdr` tetap punya runtime state (plugin, log, sesi, `.env`) yang tidak masuk repo. Jangan `./link.sh` untuk herdr; symlink file di atas sudah dibuat manual saat migrasi. Di mesin baru: clone, buat 3 symlink itu, lalu `herdr plugin install` sesuai kebutuhan dan taruh `.env` discord manual.

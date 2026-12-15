@@ -1,0 +1,171 @@
+onboarding = false
+# Borrowed from the Omarchy tmux config in ~/.config/tmux/tmux.conf (partial parity, see keys below)
+# tmux session -> herdr workspace, tmux window -> herdr tab, tmux pane -> herdr pane
+
+[theme]
+# tmux ran on the terminal's own palette (bg=default, fg=default, ANSI blue accents)
+name = "terminal"
+
+auto_switch = false
+[theme.custom]
+# The active tab is drawn as panel_bg text on an accent background, so panel_bg
+# has to be dark for it to read - same colors as status-left's "#[fg=black,bg=blue]"
+panel_bg = "reset"
+surface_dim = "black"
+
+[terminal]
+# Matches -c "#{pane_current_path}" on every split, window, and session
+new_cwd = "follow"
+
+[keys]
+# === Key legend ===========================================================
+# prefix = ctrl+space. "prefix+x" means press ctrl+space, then x.
+# Chords without prefix (alt+..., ctrl+alt+...) work directly, no prefix.
+# Two chords for one action are aliases: the prefix one keeps tmux muscle
+# memory, the direct one is the faster alternative.
+# Keymap borrows tmux chord shapes where herdr allows them. Prefix differs (tmux C-a, herdr ctrl+space),
+# and focus, resize, and split chords differ. Keep the two in sync only where noted per binding.
+prefix = "ctrl+space"
+
+# === Config, help, session ================================================
+# prefix+q is reload here (tmux "q"), not Herdr's default detach.
+# detach uses prefix+d (tmux's detach); prefix+? is help (tmux "?").
+reload_config = "prefix+q"
+help = "prefix+?"
+detach = "prefix+d"
+
+# === Copy mode ============================================================
+# prefix+[ enters copy mode, as in tmux.
+copy_mode = "prefix+["
+
+# === Panes ================================================================
+# Split aliases match tmux: alt+enter = vertical split (top/bottom),
+# alt+shift+enter = horizontal split (side by side); alt+esc kills a pane.
+split_horizontal = ["prefix+h", "alt+enter"]
+split_vertical = ["prefix+v", "alt+shift+enter"]
+close_pane = ["prefix+x", "alt+esc"]
+zoom = "prefix+z"
+last_pane = "prefix+;"
+
+# Direct focus/resize keys mirror tmux's C-M and C-M-S arrows.
+focus_pane_left = "ctrl+alt+left"
+focus_pane_down = "ctrl+alt+down"
+focus_pane_up = "ctrl+alt+up"
+focus_pane_right = "ctrl+alt+right"
+
+resize_mode = ["prefix+ctrl+left", "prefix+ctrl+down", "prefix+ctrl+up", "prefix+ctrl+right"]
+
+# Like resize-pane on C-M-S-arrows.
+resize_pane_left = "ctrl+alt+shift+left"
+resize_pane_down = "ctrl+alt+shift+down"
+resize_pane_up = "ctrl+alt+shift+up"
+resize_pane_right = "ctrl+alt+shift+right"
+
+# Herdr's default swaps are prefix+shift+h/j/k/l, but prefix+shift+k is
+# close-workspace below, so swaps move to the arrow keys like focus/resize.
+swap_pane_left = "prefix+shift+left"
+swap_pane_down = "prefix+shift+down"
+swap_pane_up = "prefix+shift+up"
+swap_pane_right = "prefix+shift+right"
+
+# No tmux equivalent; herdr's default prefix+shift+p is previous-workspace.
+rename_pane = "prefix+shift+o"
+
+# === Tabs (tmux windows) ==================================================
+new_tab = "prefix+c"
+rename_tab = "prefix+r"
+close_tab = "prefix+k"
+switch_tab = ["prefix+1..9", "alt+1..9"]
+previous_tab = ["prefix+p", "alt+left"]
+next_tab = ["prefix+n", "alt+right"]
+
+# Like swap-window -t -1/+1 on M-S-Left/Right.
+move_tab_previous = "alt+shift+left"
+move_tab_next = "alt+shift+right"
+
+# === Workspaces (tmux sessions) ===========================================
+new_workspace = "prefix+shift+c"
+rename_workspace = "prefix+shift+r"
+close_workspace = "prefix+shift+k"
+previous_workspace = ["prefix+shift+p", "alt+up"]
+next_workspace = ["prefix+shift+n", "alt+down"]
+
+# === Agents ===============================================================
+# Unset by default. Distinct from alt+up/down, which move workspaces.
+previous_agent = "alt+shift+up"
+next_agent = "alt+shift+down"
+
+# === Convenience defaults (listed so they show up in help) ================
+# These were already active; making them explicit documents the full map.
+toggle_sidebar = "prefix+b"
+cycle_pane_next = "prefix+tab"
+cycle_pane_previous = "prefix+shift+tab"
+edit_scrollback = "prefix+e"
+settings = "prefix+s"
+goto = "prefix+g"
+open_notification_target = "prefix+o"
+
+# === Plugin actions =======================================================
+# prefix+space is not a Herdr default; it opens the herdr-bar command bar.
+[[keys.command]]
+key = "prefix+space"
+type = "plugin_action"
+command = "herdr-bar.open"
+description = "Command bar"
+
+[[keys.command]]
+key = "prefix+t"
+type = "plugin_action"
+command = "worktrunk.open"
+description = "Worktree: switch / create"
+
+[[keys.command]]
+key = "prefix+a"
+type = "plugin_action"
+command = "herdr-projects.open-popup"
+description = "Projects"
+
+[[keys.command]]
+key = "prefix+shift+a"
+type = "plugin_action"
+command = "herdr-projects.new"
+description = "Projects: new project"
+
+[ui]
+accent = "blue"
+
+# tmux drew single-line dividers between adjacent panes and no outer frame
+pane_gaps = false
+pane_outer_borders = false
+
+# tmux had no scrollbar column beside its panes
+pane_scrollbars = false
+
+# Current tmux asks before kill-window and kill-session (confirm-before on X and Q), so herdr asks too
+confirm_close = true
+
+# automatic-rename gave windows a name without prompting
+prompt_new_tab_name = false
+
+# set -g mouse on
+mouse_capture = true
+
+# status-right had the zoom flag followed by #h. The command runs /bin/sh -lc on the server, so it uses the
+# stable ~/.local/bin/herdr-projects symlink (relinked at each plugin start), not the hashed install path.
+# $HOME keeps this portable for the public dotfiles repo; the shell expands it at run time.
+tab_bar_right = [{ type = "zoom" }, { type = "hostname" }, { type = "command", command = "\"$HOME/.local/bin/herdr-projects\" --root \"$HOME/.herdr-projects\" needs-you --line", interval_seconds = 15, timeout_seconds = 5 }]
+
+# set -g set-titles on / set -g set-titles-string '#h:#W', where tmux's #W was
+# the basename of the pane cwd. This is what Hyprland shows in the group bar,
+# and it resolves on the server so remote sessions name the remote host.
+window_title = "{hostname}: {workspace}"
+show_agent_labels_on_pane_borders = false
+
+[ui.sidebar.agents]
+rows = [["state_icon", { token = "agent", bold = false, dim = false, rules = [{ contains = "​", bold = true }] }, "state_text"], [{ token = "$hp_sub", dim = true }]]
+
+[ui.sidebar.spaces]
+rows = [["state_icon", { token = "workspace", rules = [{ contains = "⠀", bold = true }] }, { token = "branch", dim = true }, "git_status"]]
+
+[update]
+version_check = true
