@@ -4,7 +4,7 @@ Config pribadi. Tiap app ada di `config/<app>/` dan di-symlink utuh ke `~/.confi
 hypr, waybar, dan mako tidak ditrack: pakai default Omarchy.
 
 ## Apps ditrack
-`alacritty btop cava fish foot herdr imv kitty nvim nwg-dock-hyprland qutebrowser tmux`
+`alacritty btop cava foot herdr imv kitty nvim nwg-dock-hyprland qutebrowser tmux`
 
 ## Setup
 ```bash
