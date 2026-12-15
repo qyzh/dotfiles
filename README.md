@@ -1,23 +1,25 @@
 # dotfiles — Omarchy Linux
 
-Config pribadi dikelola **GNU Stow**. Paket di `config/<app>/`, symlink ke `~/.config/<app>`.
+Config pribadi. Tiap app ada di `config/<app>/` dan di-symlink utuh ke `~/.config/<app>`.
+hypr, waybar, dan mako tidak ditrack: pakai default Omarchy.
 
 ## Apps ditrack
-`hypr waybar qutebrowser mako nvim kitty foot alacritty fish cava btop imv fastfetch nwg-dock-hyprland`
+`alacritty btop cava fish foot herdr imv kitty nvim nwg-dock-hyprland qutebrowser tmux`
 
-## Setup (baru)
+## Setup
 ```bash
-git clone <repo> ~/git/dotfiles
-cd ~/git/dotfiles
-./link.sh        # stow seluruh config ke ~/.config
+git clone git@github.com:qyzh/dotfiles.git ~/Work/git/dotfiles
+cd ~/Work/git/dotfiles
+./link.sh              # link semua app
 ```
 
 ## Kelola
 ```bash
-./link.sh              # link semua
-./link.sh hypr         # link satu app
-./link.sh uninstall     # buang symlink (file repo utuh)
+./link.sh nvim tmux    # link app tertentu
+./link.sh unlink       # buang symlink yang menunjuk ke repo (file repo utuh)
+./link.sh unlink nvim  # buang symlink satu app
 ```
+File atau direktori asli yang sudah ada di target dipindah ke `<target>.bak-<timestamp>`, bukan dihapus.
 
 ## Tambah app baru
 ```bash
@@ -25,6 +27,7 @@ mv ~/.config/<app> config/<app>
 ./link.sh <app>
 ```
 
-Catatan: `config/qutebrowser/autoconfig.yml` di-ignore — di-regenerate oleh tema omarchy (config.py load autoconfig + omarchy.draw).
-
-Catatan herdr: hanya file config yang di-stow manual (`config.toml` + resurrect `settings.json`/`allowlist.txt`). Direktori `~/.config/herdr` tetap punya runtime state (plugin, log, sesi, `.env`) yang tidak masuk repo. Jangan `./link.sh` untuk herdr; symlink file di atas sudah dibuat manual saat migrasi. Di mesin baru: clone, buat 3 symlink itu, lalu `herdr plugin install` sesuai kebutuhan dan taruh `.env` discord manual.
+## Catatan
+- `config/qutebrowser/autoconfig.yml` di-ignore. Tema Omarchy me-regenerate file itu.
+- herdr: `~/.config/herdr` juga berisi runtime state (plugin, log, sesi, `.env`), jadi `link.sh` hanya me-link file yang ditrack (`config.toml` dan `settings.json`/`allowlist.txt` resurrect), bukan direktorinya. Di mesin baru, jalankan `herdr plugin install` sesuai kebutuhan dan taruh `.env` discord manual.
+- `config/btop/themes/current.theme` adalah symlink lokal ke tema Omarchy aktif dan di-ignore.
