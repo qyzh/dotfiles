@@ -4,13 +4,13 @@ Config pribadi. Tiap app ada di `config/<app>/` dan di-symlink utuh ke `~/.confi
 hypr, waybar, dan mako tidak ditrack: pakai default Omarchy.
 
 ## Apps ditrack
-`alacritty btop cava foot herdr imv kitty nvim nwg-dock-hyprland qutebrowser tmux`
+`btop cava foot herdr nvim nwg-dock-hyprland tmux`
 
 ## Setup
 ```bash
 git clone git@github.com:qyzh/dotfiles.git ~/Work/git/dotfiles
 cd ~/Work/git/dotfiles
-./link.sh              # link semua app
+./link.sh              # link semua app yang ditrack
 ```
 
 ## Kelola
@@ -28,6 +28,6 @@ mv ~/.config/<app> config/<app>
 ```
 
 ## Catatan
-- `config/qutebrowser/autoconfig.yml` di-ignore. Tema Omarchy me-regenerate file itu.
 - herdr: `~/.config/herdr` juga berisi runtime state (plugin, log, sesi, `.env`), jadi `link.sh` hanya me-link file yang ditrack (`config.toml` dan `settings.json`/`allowlist.txt` resurrect), bukan direktorinya. Di mesin baru, jalankan `herdr plugin install` sesuai kebutuhan dan taruh `.env` discord manual.
 - `config/btop/themes/current.theme` adalah symlink lokal ke tema Omarchy aktif dan di-ignore.
+- `config/nvim/lua/plugins/theme.lua` juga symlink lokal ke tema Omarchy aktif (`~/.local/state/omarchy/current/theme/neovim.lua`) dan di-ignore. `btop.conf` memakai `color_theme = "current"` supaya ikut tema Omarchy.

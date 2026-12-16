@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Symlink config/<app> to ~/.config/<app>.
 # Usage:
-#   ./link.sh                 link every app in config/
+#   ./link.sh                 link every tracked app in config/
 #   ./link.sh nvim tmux       link the named apps
 #   ./link.sh unlink [app..]  remove links that point into this repo (repo files stay)
 # A real file or dir already at the target is moved to <target>.bak-<timestamp>.
@@ -49,7 +49,15 @@ if [ "${1:-}" = "unlink" ]; then
     action=unlink
     shift
 fi
-[ $# -gt 0 ] || set -- $(ls "$repo/config")
+if [ $# -eq 0 ]; then
+    mapfile -t apps < <(
+        git -C "$repo" ls-files config | cut -d/ -f2 | sort -u |
+            while read -r app; do
+                [ -d "$repo/config/$app" ] && echo "$app"
+            done
+    )
+    set -- "${apps[@]}"
+fi
 
 for app in "$@"; do
     [ -d "$repo/config/$app" ] || { echo "no such app: config/$app" >&2; exit 1; }
