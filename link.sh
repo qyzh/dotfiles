@@ -11,7 +11,7 @@ dest="${XDG_CONFIG_HOME:-$HOME/.config}"
 
 # These dirs also hold runtime state (logs, sessions, plugins, .env),
 # so link their tracked files one by one instead of the whole dir.
-per_file=" herdr "
+per_file=" herdr hypr "
 
 link() {
     local src=$1 dst=$2

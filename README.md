@@ -1,10 +1,10 @@
 # dotfiles — Omarchy Linux
 
-Config pribadi. Tiap app ada di `config/<app>/` dan di-symlink utuh ke `~/.config/<app>`.
-hypr, waybar, dan mako tidak ditrack: pakai default Omarchy.
+Config pribadi. Config di `config/<app>/` di-symlink ke `~/.config/<app>`, per file untuk hypr dan herdr.
+Waybar dan mako tidak ditrack.
 
 ## Apps ditrack
-`btop cava foot herdr nvim nwg-dock-hyprland tmux`
+`btop cava foot herdr hypr nvim nwg-dock-hyprland tmux`
 
 ## Setup
 ```bash
@@ -28,6 +28,7 @@ mv ~/.config/<app> config/<app>
 ```
 
 ## Catatan
+- hypr: `./link.sh hypr` hanya memasang `bindings.lua` di atas default Omarchy Lua. Pasang plugin `io.github.maajix.spotlight` dan `tahayvr.postcard` dulu agar shortcut berfungsi. Cek dengan `hyprctl reload && hyprctl configerrors`. Jika symlink diganti oleh update atau setup plugin, bandingkan isinya sebelum link ulang. Untuk rollback, setelah `./link.sh unlink hypr` pulihkan `bindings.lua` dari backup tadi.
 - herdr: `~/.config/herdr` juga berisi runtime state (plugin, log, sesi, `.env`), jadi `link.sh` hanya me-link file yang ditrack (`config.toml` dan `settings.json`/`allowlist.txt` resurrect), bukan direktorinya. Di mesin baru, jalankan `herdr plugin install` sesuai kebutuhan dan taruh `.env` discord manual.
 - `config/btop/themes/current.theme` adalah symlink lokal ke tema Omarchy aktif dan di-ignore.
 - `config/nvim/lua/plugins/theme.lua` juga symlink lokal ke tema Omarchy aktif (`~/.local/state/omarchy/current/theme/neovim.lua`) dan di-ignore. `btop.conf` memakai `color_theme = "current"` supaya ikut tema Omarchy.

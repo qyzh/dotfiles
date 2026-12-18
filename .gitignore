@@ -43,8 +43,9 @@ docs/superpowers/
 config/btop/themes/current.theme
 config/mako/config
 config/nvim/lua/plugins/theme.lua
-# hypr: dikelola Omarchy (~/.config/hypr = salinan default /usr/share/omarchy/config/hypr)
-/config/hypr/
+# Hyprland: hanya override pribadi, bukan seluruh config Omarchy.
+/config/hypr/*
+!/config/hypr/bindings.lua
 # waybar: leftover pra-quattro; panel Omarchy sekarang Quickshell, waybar tidak dipakai
 /config/waybar/
 
